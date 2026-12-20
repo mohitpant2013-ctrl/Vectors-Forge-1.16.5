@@ -25,7 +25,7 @@ public abstract class ParticleManagerMixin {
         if (particle == null || minecraft.world == null) return;
         long tick = minecraft.world.getGameTime();
         if (!VECTORS_BUDGET.allow(tick, 0.0D,
-                ClientRuntime.effectiveParticleBudget(), Double.MAX_VALUE)) {
+                ClientRuntime.effectiveParticleBudget(), Integer.MAX_VALUE)) {
             ci.cancel();
         }
     }
