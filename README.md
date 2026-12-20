@@ -1,32 +1,43 @@
-# Vectors — Forge 1.16.5 port
+# Vectors — Forge 1.16.5
 
-A Java 8 / Forge 36.2.42 compatibility port workspace for the original Vectors optimization mod.
+A Java 8 port of the portable Vectors 1.6.9 performance core for Minecraft 1.16.5 / Forge 36.2.42.
 
-## Target profile
-- Minecraft: **1.16.5**
-- Forge: **36.2.42**
-- Java: **8**
-- Optional graphics compatibility target: **OptiFine HD U G8**
-- Legacy graphics target: **OpenGL 2.1-class hardware**
+## Port status
 
-## Status: compatibility scaffold, not a completed port
+The repository now contains working Java 8 implementations of the original archive's portable core systems:
 
-This repository currently contains the 1.16.5 Forge project skeleton and build pipeline. It does **not** yet contain the original mod's optimization implementation. The original 1.20.1 JAR's source/classes and mixin behavior must be examined before claiming logic parity. Renderer mixins and chunk/terrain internals need a 1.16.5-specific implementation; changing metadata or bytecode targets is not a valid port.
+- Frame-time statistics (percentiles, spikes, stability and low-percentile FPS)
+- Adaptive quality controller with the original hysteresis thresholds and cooldown behavior
+- Frame history ring buffer
+- Chunk queue pruning and nearest/recompile task selection
+- Per-tick particle admission budget
+- Configuration model with validated legacy-safe settings
+- Forge client render-tick telemetry integration
 
-The original archive was identified as Vectors 1.6.9, with Java 8-compatible core classes but Java 17-compiled rendering classes. This scaffold intentionally avoids pretending those Java 17 classes can run on Java 8.
+The original archive's Java 17 terrain renderer, 1.20.1/Fabric mixins, shader/compute paths, and modern GPU buffer systems are **not** copied into this build. They depend on newer Minecraft internals and/or graphics APIs and require separate 1.16.5-specific ports. This implementation therefore does not claim full rendering parity yet.
+
+## Target
+
+- Minecraft 1.16.5
+- Forge 36.2.42
+- Java 8
+- OptiFine HD U G8 compatibility target (not yet runtime-verified)
+- OpenGL 2.1-safe design; no Vulkan, compute shader, or GL 3.x requirement
 
 ## Build
-Install JDK 8 and Gradle 6.8.3, then run:
+
+Use JDK 8 and Gradle 6.8.3:
+
 ```sh
 gradle --no-daemon build
 ```
-The distributable JAR is produced under `build/libs/`.
 
-## Compatibility notes
-- Do not add Java 9+ APIs, records, or newer language features.
-- Do not require OpenGL 3.x, Vulkan, compute shaders, or modern GPU extensions.
-- OptiFine compatibility must be verified against HD U G8 in an actual client. Avoid overlapping ownership of terrain rendering and shader hooks.
-- Performance claims require before/after measurements on the target client.
+Output: `build/libs/vectors-*.jar`.
+
+## Important
+
+The portable algorithms are implemented, but the Forge integration currently samples frame timings only. Entity, particle and terrain optimizations still need dedicated 1.16.5 event/mixin hooks and in-game profiling before they can be enabled or advertised as active optimizations.
 
 ## License
-The original archive reports an MIT license. Before copying or adapting implementation code, preserve the original copyright and license notice in relevant source files and include the complete license text. The scaffold itself is provided under MIT; see [LICENSE](LICENSE).
+
+MIT. The upstream archive reports MIT licensing; preserve its notice when distributing adapted implementations.
