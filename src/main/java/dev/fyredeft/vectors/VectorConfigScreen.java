@@ -26,8 +26,8 @@ public final class VectorConfigScreen extends Screen {
                 value -> ClientRuntime.CONFIG.weather = value); y += 24;
         addToggle(left, y, "Block entity rendering", () -> ClientRuntime.CONFIG.blockEntities,
                 value -> ClientRuntime.CONFIG.blockEntities = value); y += 24;
-        addToggle(left, y, "Adaptive quality", () -> ClientRuntime.CONFIG.adaptive,
-                value -> ClientRuntime.CONFIG.adaptive = value); y += 24;
+        addToggle(left, y, "Show average FPS", () -> ClientRuntime.CONFIG.overlayAverage,
+                value -> ClientRuntime.CONFIG.overlayAverage = value); y += 24;
         addToggle(left, y, "Performance overlay", () -> ClientRuntime.CONFIG.overlay,
                 value -> ClientRuntime.CONFIG.overlay = value); y += 30;
         addButton(new Button(left, y, 98, 20, new StringTextComponent("Performance"),
