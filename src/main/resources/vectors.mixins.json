@@ -5,7 +5,6 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "vectors.refmap.json",
   "client": [
-    "WorldRendererMixin",
     "ParticleManagerMixin",
     "TileEntityRendererDispatcherMixin"
   ],
