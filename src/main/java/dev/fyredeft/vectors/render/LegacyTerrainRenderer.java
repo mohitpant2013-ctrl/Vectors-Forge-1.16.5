@@ -86,7 +86,7 @@ public final class LegacyTerrainRenderer {
     public static ObjectListIterator<?> iterator(ObjectList<?> source, int index) {
         RenderType layer = CURRENT_LAYER.get();
         if (layer == null || source == null || source != preparedSource) {
-            return source == null ? EMPTY.iterator() : source.listIterator(index);
+            return source == null ? EMPTY.listIterator() : source.listIterator(index);
         }
 
         ObjectArrayList<Object> filtered = LAYERS.get(layer);
