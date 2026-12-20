@@ -5,13 +5,9 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "vectors.refmap.json",
   "client": [
-    "RenderSectionAccessor",
     "WorldRendererMixin",
     "ParticleManagerMixin",
     "TileEntityRendererDispatcherMixin",
-    "ChunkRenderTaskAccessor",
-    "ChunkDispatcherMixin",
-    "ParticlePositionAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
