@@ -1,5 +1,6 @@
 package dev.fyredeft.vectors.mixin;
 
+import dev.fyredeft.vectors.ClientRuntime;
 import dev.fyredeft.vectors.render.LegacyTerrainRenderer;
 import it.unimi.dsi.fastutil.objects.ObjectList;
 import it.unimi.dsi.fastutil.objects.ObjectListIterator;
@@ -58,6 +59,13 @@ public abstract class WorldRendererMixin {
                                          double x, double y, double z,
                                          CallbackInfo ci) {
         LegacyTerrainRenderer.endLayer();
+    }
+
+    @Inject(method = "renderSnowAndRain", at = @At("HEAD"), cancellable = true)
+    private void vectors$weatherToggle(net.minecraft.client.renderer.LightTexture lightTexture,
+                                      float partialTicks, double x, double y, double z,
+                                      CallbackInfo ci) {
+        if (!ClientRuntime.CONFIG.weather) ci.cancel();
     }
 
     @Inject(method = {"setLevel", "allChanged", "close"}, at = @At("HEAD"))
