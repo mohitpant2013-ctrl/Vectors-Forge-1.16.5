@@ -1,28 +1,30 @@
 # Vectors — Forge 1.16.5
 
-A Java 8 port of the portable Vectors 1.6.9 performance core for Minecraft 1.16.5 / Forge 36.2.42.
+A Java 8 compatibility port of the portable Vectors 1.6.9 systems for Minecraft 1.16.5 / Forge 36.2.42.
 
-## Port status
+## Legacy implementation in this branch
 
-The repository now contains working Java 8 implementations of the original archive's portable core systems:
+- Frame-time sampling and percentile statistics (average, p50, p95, p99, p99.9, 1% and 0.1% lows).
+- Bounded frame history, adaptive-quality controller, benchmark sampler and immutable benchmark reports.
+- JSON configuration persistence with atomic saves, validation, profile presets and legacy-file migration.
+- Client HUD telemetry and a compact in-game settings screen (press **O**).
+- Conservative distance culling for living entities and block-entity renderers.
+- Per-client-tick particle admission budget and a weather-render toggle.
+- CPU-side per-render-layer prefilter for visible chunk sections. Vanilla RenderType and VertexBuffer submission remains responsible for actual drawing.
 
-- Frame-time statistics (percentiles, spikes, stability and low-percentile FPS)
-- Adaptive quality controller with the original hysteresis thresholds and cooldown behavior
-- Frame history ring buffer
-- Chunk queue pruning and nearest/recompile task selection
-- Per-tick particle admission budget
-- Configuration model with validated legacy-safe settings
-- Forge client render-tick telemetry integration
+## Graphics compatibility boundary
 
-The original Java 17 terrain renderer is not copied byte-for-byte: its 1.20.1/Fabric mixins and GPU batching path depend on newer Minecraft internals and modern graphics APIs. A separate Java 8 legacy terrain path is being ported for 1.16.5: it pre-filters the vanilla visible-section list per render layer and keeps the draw calls on Minecraft's existing renderer. The OpenGL 2.1 path does not require compute shaders, SSBOs, indirect draws, or Vulkan.
+The legacy path is designed not to require OpenGL 3.x/4.x, Vulkan, compute shaders, SSBOs, indirect draws or persistent mapped buffers. It keeps the existing 1.16.5 renderer and does not attempt to run the original 1.20.1 GPU batcher on an OpenGL 2.1 device.
+
+This is **not byte-for-byte feature parity** with the 1.20.1 Fabric build. Fabric-specific adapters, modern shader paths, NVIDIA-specific submission, sprite-cache integration and the original GPU terrain batcher are not included in this legacy build. The portable chunk queue selector exists as a core utility, but is not yet connected to Forge's chunk dispatcher.
 
 ## Target
 
 - Minecraft 1.16.5
 - Forge 36.2.42
 - Java 8
-- OptiFine HD U G8 compatibility target (not yet runtime-verified)
-- OpenGL 2.1-safe design; no Vulkan, compute shader, or GL 3.x requirement
+- OptiFine HD U G8 compatibility target (not runtime-verified)
+- OpenGL 2.1-safe rendering design (in-game compatibility and performance still require testing)
 
 ## Build
 
@@ -32,12 +34,12 @@ Use JDK 8 and Gradle 6.8.3:
 gradle --no-daemon build
 ```
 
-Output: `build/libs/vectors-*.jar`.
+Output: `build/libs/vectors-*.jar`. GitHub Actions builds the project and uploads the JAR as an artifact when the build succeeds.
 
-## Important
+## Test status
 
-The portable algorithms are implemented, but the Forge integration currently samples frame timings only. Particle/entity hooks and full in-game profiling remain separate work. The terrain layer filter is an early CPU-side renderer optimization and must be runtime-tested with Forge 36.2.42 and OptiFine G8 before performance claims.
+A successful compile is necessary but not sufficient. The mixin targets, OptiFine G8 interaction, world-load stability, and frame-time impact must still be checked in an actual 1.16.5 client before treating this port as release-ready. No FPS gain is claimed without repeatable before/after measurements.
 
 ## License
 
-MIT. The upstream archive reports MIT licensing; preserve its notice when distributing adapted implementations.
+MIT. Preserve the upstream MIT notice when distributing adapted implementations.
