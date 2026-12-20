@@ -1,5 +1,6 @@
 package dev.fyredeft.vectors;
 
+import com.mojang.blaze3d.matrix.MatrixStack;
 import dev.vector.core.AdaptiveController;
 import dev.vector.core.ConfigManager;
 import dev.vector.core.FrameHistory;
@@ -10,9 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.player.ClientPlayerEntity;
-import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.client.event.RenderTickEvent;
@@ -28,10 +27,10 @@ public final class ClientRuntime {
     public static final FrameHistory HISTORY = new FrameHistory(600);
     public static final AdaptiveController ADAPTIVE = new AdaptiveController();
     private static ConfigManager STORE;
-    private static KeyBinding settingsKey;
+    private static net.minecraft.client.settings.KeyBinding settingsKey;
+    private static volatile FrameStatistics latest = FrameStatistics.calculate(new double[0]);
     private long frameStart;
     private long lastWindow;
-    private FrameStatistics latest = FrameStatistics.calculate(new double[0]);
 
     private ClientRuntime() { }
 
@@ -43,15 +42,14 @@ public final class ClientRuntime {
             Files.createDirectories(configDir);
             Path configPath = configDir.resolve("vectors.json");
             Path legacy = gameDir.resolve("vectors.json");
-            if (!Files.exists(configPath) && Files.isRegularFile(legacy)) {
-                Files.copy(legacy, configPath);
-            }
+            if (!Files.exists(configPath) && Files.isRegularFile(legacy)) Files.copy(legacy, configPath);
             STORE = new ConfigManager(configPath);
             CONFIG = STORE.get();
         } catch (Exception ignored) {
             CONFIG = new VectorConfig();
         }
-        settingsKey = new KeyBinding("key.vectors.settings", GLFW.GLFW_KEY_O, "key.categories.misc");
+        settingsKey = new net.minecraft.client.settings.KeyBinding(
+                "key.vectors.settings", GLFW.GLFW_KEY_O, "key.categories.misc");
         ClientRegistry.registerKeyBinding(settingsKey);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new ClientRuntime());
     }
@@ -132,12 +130,5 @@ public final class ClientRuntime {
         }
     }
 
-    public static FrameStatistics statistics() {
-        return latestStatic();
-    }
-
-    private static FrameStatistics latestStatic() {
-        return LAST;
-    }
-    private static FrameStatistics LAST = FrameStatistics.calculate(new double[0]);
+    public static FrameStatistics statistics() { return latest; }
 }
