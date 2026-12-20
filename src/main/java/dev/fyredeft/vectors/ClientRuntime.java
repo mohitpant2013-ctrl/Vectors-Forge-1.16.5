@@ -49,7 +49,8 @@ public final class ClientRuntime {
             CONFIG = new VectorConfig();
         }
         settingsKey = new net.minecraft.client.settings.KeyBinding(
-                "key.vectors.settings", GLFW.GLFW_KEY_O, "key.categories.misc");
+                "key.vectors.settings", net.minecraft.client.util.InputMappings.Type.KEYSYM,
+                GLFW.GLFW_KEY_O, "key.categories.misc");
         ClientRegistry.registerKeyBinding(settingsKey);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new ClientRuntime());
     }
