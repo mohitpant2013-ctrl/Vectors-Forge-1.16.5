@@ -7,7 +7,7 @@ modId="vectors"
 version="${file.jarVersion}"
 displayName="Vectors"
 authors="FYreDeft"
-description='''A Forge 1.16.5 compatibility port workspace for the Vectors optimization mod. Rendering optimizations are not yet ported.'''
+description='''Legacy-safe Vectors performance port for Minecraft 1.16.5 / Forge 36.2.42.'''
 
 [[dependencies.vectors]]
 modId="forge"
