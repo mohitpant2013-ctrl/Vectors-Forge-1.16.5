@@ -68,7 +68,7 @@ public abstract class WorldRendererMixin {
         if (!ClientRuntime.CONFIG.weather) ci.cancel();
     }
 
-    @Inject(method = {"setLevel", "allChanged", "close"}, at = @At("HEAD"))
+    @Inject(method = {"setWorld", "allChanged", "close"}, at = @At("HEAD"))
     private void vectors$clearTerrainCache(CallbackInfo ci) {
         LegacyTerrainRenderer.clear();
     }
