@@ -39,11 +39,14 @@ minecraft {
 
 repositories {
     maven { url = 'https://maven.minecraftforge.net' }
+    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
     mavenCentral()
 }
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.16.5-36.2.42'
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
 jar {
@@ -54,7 +57,8 @@ jar {
             'Specification-Version': '1',
             'Implementation-Title': project.mod_name,
             'Implementation-Version': project.version,
-            'Implementation-Vendor': 'FYreDeft'
+            'Implementation-Vendor': 'FYreDeft',
+            'MixinConfigs': 'vectors.mixins.json'
         ])
     }
 }
