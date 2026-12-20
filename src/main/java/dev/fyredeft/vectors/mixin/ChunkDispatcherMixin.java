@@ -1,5 +1,6 @@
 package dev.fyredeft.vectors.mixin;
 
+import dev.fyredeft.vectors.ClientRuntime;
 import dev.vector.core.ChunkQueueSelector;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -40,7 +41,7 @@ public abstract class ChunkDispatcherMixin {
     @Redirect(method = "runTask",
         at = @At(value = "INVOKE", target = "Ljava/util/PriorityQueue;poll()Ljava/lang/Object;"))
     private Object vectors$selectNextChunkTask(PriorityQueue<?> queue) {
-        if (queue != toBatch || queue.isEmpty()) return queue.poll();
+        if (!ClientRuntime.CONFIG.chunkScheduling || queue != toBatch || queue.isEmpty()) return queue.poll();
         List<TaskView> candidates = new ArrayList<TaskView>(queue.size());
         Iterator<?> iterator = queue.iterator();
         while (iterator.hasNext()) {
