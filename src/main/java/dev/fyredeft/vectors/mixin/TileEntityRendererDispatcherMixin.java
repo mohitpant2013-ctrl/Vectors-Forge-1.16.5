@@ -21,7 +21,7 @@ public abstract class TileEntityRendererDispatcherMixin {
     @Inject(method = "render", at = @At("HEAD"), cancellable = true)
     private void vectors$cullBlockEntities(TileEntity tileEntity, float partialTicks,
                                            MatrixStack matrices, IRenderTypeBuffer buffers,
-                                           CallbackInfo ci) {
+                                           int combinedLight, CallbackInfo ci) {
         if (!ClientRuntime.CONFIG.blockEntities) {
             ci.cancel();
             return;
