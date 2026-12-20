@@ -1,12 +1,6 @@
 package dev.fyredeft.vectors.mixin;
 
-import net.minecraft.client.renderer.chunk.ChunkRenderDispatcher;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.gen.Accessor;
-
-/** Accesses the section reference held by WorldRenderer's private render-info node. */
-@Mixin(targets = "net.minecraft.client.renderer.WorldRenderer$LocalRenderInformationContainer")
-public interface RenderSectionAccessor {
-    @Accessor("chunk")
-    ChunkRenderDispatcher.ChunkRender vectors$getChunk();
+/** Disabled pending a verified Forge 1.16.5 mapping for the target internals. */
+public final class RenderSectionAccessor {
+    private RenderSectionAccessor() { }
 }
