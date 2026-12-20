@@ -14,7 +14,7 @@ The repository now contains working Java 8 implementations of the original archi
 - Configuration model with validated legacy-safe settings
 - Forge client render-tick telemetry integration
 
-The original archive's Java 17 terrain renderer, 1.20.1/Fabric mixins, shader/compute paths, and modern GPU buffer systems are **not** copied into this build. They depend on newer Minecraft internals and/or graphics APIs and require separate 1.16.5-specific ports. This implementation therefore does not claim full rendering parity yet.
+The original Java 17 terrain renderer is not copied byte-for-byte: its 1.20.1/Fabric mixins and GPU batching path depend on newer Minecraft internals and modern graphics APIs. A separate Java 8 legacy terrain path is being ported for 1.16.5: it pre-filters the vanilla visible-section list per render layer and keeps the draw calls on Minecraft's existing renderer. The OpenGL 2.1 path does not require compute shaders, SSBOs, indirect draws, or Vulkan.
 
 ## Target
 
@@ -36,7 +36,7 @@ Output: `build/libs/vectors-*.jar`.
 
 ## Important
 
-The portable algorithms are implemented, but the Forge integration currently samples frame timings only. Entity, particle and terrain optimizations still need dedicated 1.16.5 event/mixin hooks and in-game profiling before they can be enabled or advertised as active optimizations.
+The portable algorithms are implemented, but the Forge integration currently samples frame timings only. Particle/entity hooks and full in-game profiling remain separate work. The terrain layer filter is an early CPU-side renderer optimization and must be runtime-tested with Forge 36.2.42 and OptiFine G8 before performance claims.
 
 ## License
 
