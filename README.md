@@ -30,7 +30,7 @@ This is **not byte-for-byte feature parity** with the 1.20.1 Fabric build. Fabri
 
 ## Build
 
-Use JDK 8 and Gradle 6.8.3:
+Use JDK 8 and Gradle 7.3.3:
 
 ```sh
 gradle --no-daemon build
