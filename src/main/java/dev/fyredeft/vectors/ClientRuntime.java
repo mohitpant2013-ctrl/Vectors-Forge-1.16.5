@@ -12,6 +12,7 @@ import java.nio.file.Path;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.player.ClientPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.monster.MonsterEntity;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.client.event.RenderTickEvent;
@@ -93,7 +94,8 @@ public final class ClientRuntime {
         ClientPlayerEntity camera = mc.player;
         if (camera == null) return;
         if (event.getEntity() instanceof PlayerEntity || event.getEntity().isGlowing()) return;
-        double maxDistance = Math.max(CONFIG.passiveDistance, CONFIG.hostileDistance);
+        double maxDistance = event.getEntity() instanceof MonsterEntity
+                ? CONFIG.hostileDistance : CONFIG.passiveDistance;
         if (event.getEntity().getDistanceSq(camera) > maxDistance * maxDistance) event.setCanceled(true);
     }
 
