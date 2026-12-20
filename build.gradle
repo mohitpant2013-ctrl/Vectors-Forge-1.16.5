@@ -37,7 +37,10 @@ minecraft {
     }
 }
 
-repositories { mavenCentral() }
+repositories {
+    maven { url = 'https://maven.minecraftforge.net' }
+    mavenCentral()
+}
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.16.5-36.2.42'
