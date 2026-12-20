@@ -54,8 +54,7 @@ public final class VectorConfigScreen extends Screen {
 
     private void applyProfile(String profile) {
         ClientRuntime.CONFIG.applyProfile(profile);
-        clearButtons();
-        init();
+        minecraft.displayGuiScreen(new VectorConfigScreen(parent));
     }
 
     private void closeAndSave() {
