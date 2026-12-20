@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ParticleManagerMixin {
     private static final ParticleBudget VECTORS_BUDGET = new ParticleBudget();
 
-    @Inject(method = "add", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "addEffect", at = @At("HEAD"), cancellable = true)
     private void vectors$admitParticle(Particle particle, CallbackInfo ci) {
         if (!ClientRuntime.CONFIG.particles) {
             ci.cancel();
