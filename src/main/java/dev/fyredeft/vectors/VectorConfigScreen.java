@@ -1,5 +1,6 @@
 package dev.fyredeft.vectors;
 
+import com.mojang.blaze3d.matrix.MatrixStack;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.button.Button;
 import net.minecraft.util.text.StringTextComponent;
@@ -41,12 +42,10 @@ public final class VectorConfigScreen extends Screen {
     private interface BooleanSetter { void set(boolean value); }
 
     private void addToggle(int x, int y, String label, BooleanGetter getter, BooleanSetter setter) {
-        final Button[] holder = new Button[1];
-        holder[0] = new Button(x, y, 202, 20, message(label, getter.get()), button -> {
+        addButton(new Button(x, y, 202, 20, message(label, getter.get()), button -> {
             setter.set(!getter.get());
             button.setMessage(message(label, getter.get()));
-        });
-        addButton(holder[0]);
+        }));
     }
 
     private StringTextComponent message(String label, boolean enabled) {
@@ -65,12 +64,10 @@ public final class VectorConfigScreen extends Screen {
     }
 
     @Override
-    public void onClose() {
-        closeAndSave();
-    }
+    public void onClose() { closeAndSave(); }
 
     @Override
-    public void render(net.minecraft.client.gui.matrix.MatrixStack matrixStack, int mouseX, int mouseY, float partialTicks) {
+    public void render(MatrixStack matrixStack, int mouseX, int mouseY, float partialTicks) {
         renderBackground(matrixStack);
         drawCenteredString(matrixStack, font, title, width / 2, 18, 0xFFFFFF);
         drawCenteredString(matrixStack, font, "Forge 1.16.5 • OpenGL 2.1-safe controls", width / 2, height - 43, 0xAAAAAA);
