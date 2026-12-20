@@ -2,15 +2,18 @@ buildscript {
     repositories {
         maven { url = 'https://maven.minecraftforge.net' }
         mavenCentral()
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
     }
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:4.1.+'
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
     }
 }
 
 apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'eclipse'
 apply plugin: 'maven-publish'
+apply plugin: 'org.spongepowered.mixin'
 
 version = project.mod_version
 group = project.mod_group
@@ -35,6 +38,11 @@ minecraft {
             mods { vectors { source sourceSets.main } }
         }
     }
+}
+
+mixin {
+    add sourceSets.main, 'vectors.refmap.json'
+    config 'vectors.mixins.json'
 }
 
 repositories {
