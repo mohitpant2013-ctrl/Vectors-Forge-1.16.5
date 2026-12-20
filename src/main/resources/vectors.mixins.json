@@ -8,7 +8,9 @@
     "RenderSectionAccessor",
     "WorldRendererMixin",
     "ParticleManagerMixin",
-    "TileEntityRendererDispatcherMixin"
+    "TileEntityRendererDispatcherMixin",
+    "ChunkRenderTaskAccessor",
+    "ChunkDispatcherMixin"
   ],
   "injectors": {
     "defaultRequire": 1
