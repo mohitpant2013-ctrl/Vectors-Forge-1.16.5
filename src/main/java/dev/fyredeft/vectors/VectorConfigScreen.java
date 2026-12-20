@@ -69,7 +69,7 @@ public final class VectorConfigScreen extends Screen {
     public void render(MatrixStack matrixStack, int mouseX, int mouseY, float partialTicks) {
         renderBackground(matrixStack);
         drawCenteredString(matrixStack, font, title, width / 2, 18, 0xFFFFFF);
-        drawCenteredString(matrixStack, font, "Forge 1.16.5 • OpenGL 2.1-safe controls", width / 2, height - 43, 0xAAAAAA);
+        drawCenteredString(matrixStack, font, "Forge 1.16.5 • O: settings • P: benchmark", width / 2, height - 43, 0xAAAAAA);
         super.render(matrixStack, mouseX, mouseY, partialTicks);
     }
 }
