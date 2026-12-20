@@ -24,8 +24,8 @@ public final class VectorConfigScreen extends Screen {
                 value -> ClientRuntime.CONFIG.particles = value); y += 24;
         addToggle(left, y, "Weather module", () -> ClientRuntime.CONFIG.weather,
                 value -> ClientRuntime.CONFIG.weather = value); y += 24;
-        addToggle(left, y, "Chunk scheduling", () -> ClientRuntime.CONFIG.chunkScheduling,
-                value -> ClientRuntime.CONFIG.chunkScheduling = value); y += 24;
+        addToggle(left, y, "Block entity rendering", () -> ClientRuntime.CONFIG.blockEntities,
+                value -> ClientRuntime.CONFIG.blockEntities = value); y += 24;
         addToggle(left, y, "Adaptive quality", () -> ClientRuntime.CONFIG.adaptive,
                 value -> ClientRuntime.CONFIG.adaptive = value); y += 24;
         addToggle(left, y, "Performance overlay", () -> ClientRuntime.CONFIG.overlay,
