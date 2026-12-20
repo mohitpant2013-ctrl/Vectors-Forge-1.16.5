@@ -127,7 +127,7 @@ public final class ClientRuntime {
         int y = CONFIG.overlayPosition == 2 || CONFIG.overlayPosition == 3 ? height - 34 : 6;
         int line = 0;
         if (CONFIG.overlayFps) {
-            mc.fontRenderer.drawStringWithShadow(event.getMatrixStack(), "FPS " + Minecraft.getDebugFPS(), x, y + line, 0xFFFFFFFF);
+            mc.fontRenderer.drawStringWithShadow(event.getMatrixStack(), "FPS " + String.format(java.util.Locale.ROOT, "%.0f", latest.averageFps()), x, y + line, 0xFFFFFFFF);
             line += 10;
         }
         if (CONFIG.overlayFrameTime) {
