@@ -5,11 +5,13 @@ A Java 8 compatibility port of the portable Vectors 1.6.9 systems for Minecraft 
 ## Legacy implementation in this branch
 
 - Frame-time sampling and percentile statistics (average, p50, p95, p99, p99.9, 1% and 0.1% lows).
+- Timed benchmark capture with a five-second warm-up and JSON report output under `config/vectors/benchmarks` (press **P**).
 - Bounded frame history, adaptive-quality controller, benchmark sampler and immutable benchmark reports.
 - JSON configuration persistence with atomic saves, validation, profile presets and legacy-file migration.
 - Client HUD telemetry and a compact in-game settings screen (press **O**).
 - Conservative distance culling for living entities and block-entity renderers.
-- Per-client-tick particle admission budget and a weather-render toggle.
+- Per-client-tick particle admission budget with camera-distance filtering and adaptive budget scaling, plus a weather-render toggle.
+- Forge chunk-dispatcher task selection using the portable nearest-first selector, cancellation pruning and a bounded rebuild-task quota (can be disabled in settings).
 - CPU-side per-render-layer prefilter for visible chunk sections. Vanilla RenderType and VertexBuffer submission remains responsible for actual drawing.
 
 ## Graphics compatibility boundary
