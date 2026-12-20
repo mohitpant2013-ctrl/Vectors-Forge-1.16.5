@@ -10,7 +10,8 @@
     "ParticleManagerMixin",
     "TileEntityRendererDispatcherMixin",
     "ChunkRenderTaskAccessor",
-    "ChunkDispatcherMixin"
+    "ChunkDispatcherMixin",
+    "ParticlePositionAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
