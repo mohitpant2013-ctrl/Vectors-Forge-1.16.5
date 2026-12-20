@@ -6,7 +6,8 @@
   "refmap": "vectors.refmap.json",
   "client": [
     "RenderSectionAccessor",
-    "WorldRendererMixin"
+    "WorldRendererMixin",
+    "ParticleManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
